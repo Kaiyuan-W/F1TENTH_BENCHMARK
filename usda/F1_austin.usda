@@ -1,0 +1,166 @@
+#usda 1.0
+(
+    defaultPrim = "Root"
+    metersPerUnit = 0.009999999776482582
+    upAxis = "Z"
+)
+
+def Xform "Root" (
+    assetInfo = {
+        asset identifier = @E:/F1/PhysicBenchmark/usda/F1_austin.usda@
+        string name = "Factory_Base"
+        dictionary unreal = {
+            string assetType = "World"
+            string contentPath = "/Game/PhysicsScenario/Levels/Base_Maps/Factory_Base.Factory_Base"
+            string engineVersion = "5.5.4-40574608+++UE5+Release-5.5"
+            string exportTime = "2026.04.01-18.08.22"
+        }
+        string version = "10531CC6A0CB0AF576CBC09729687A1120C7ABC9"
+    }
+)
+{
+    def Mesh "Plane5" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+        prepend references = @Assets/Game/PhysicsScenario/Meshes/Factory/Plane_4C18A1F3.usda@
+    )
+    {
+        token visibility = "inherited"
+        matrix4d xformOp:transform = ( (1, -0, 0, 0), (0, 1, -0, 0), (0, 0, 1, 0), (11886.111328125, 18572.458862304688, 100.00222778320312, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+
+        over "UnrealMaterial"
+        {
+            token outputs:unreal:surface.connect = </Root/Plane5/UnrealMaterial/UnrealShader.outputs:out>
+
+            over "UnrealShader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:unreal:sourceAsset = @/Game/PhysicsScenario/Meshes/Magnet/SM_Magnet_7/basic_black.basic_black@
+            }
+        }
+    }
+
+    def Mesh "SM_SD_01" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+        prepend references = @Assets/Game/PhysicsScenario/Meshes/SaiDao/SM_SD_01.usda@
+    )
+    {
+        rel material:binding = </Root/SM_SD_01/UnrealMaterial>
+        token visibility = "inherited"
+        matrix4d xformOp:transform = ( (1, -0, 0, 0), (0, 1, -0, 0), (0, 0, 1, 0), (46840, -5890, 100, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+
+        def Material "UnrealMaterial"
+        {
+            token outputs:unreal:surface.connect = </Root/SM_SD_01/UnrealMaterial/UnrealShader.outputs:out>
+
+            def Shader "UnrealShader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:unreal:sourceAsset = @/Game/PhysicsScenario/Materials/M_Asphalt_8.M_Asphalt_8@
+                token outputs:out
+            }
+        }
+    }
+
+    def Mesh "kartModel2" (
+        prepend references = @Assets/Game/PhysicsScenario/Meshes/kartModel.usda@
+    )
+    {
+        token visibility = "inherited"
+        matrix4d xformOp:transform = ( (29.66485189564288, -4.47175155946448, 3.3306690738754696e-15, 0), (1.5237809997126208e-13, 1.0325073440675682e-12, 29.999998, 0), (-4.47175126134771, -29.664849917986086, 1.0424993506230607e-12, 0), (53670, -2214, 107.99999999999861, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def Xform "FbxScene_Kart_Garage"
+    {
+        token visibility = "inherited"
+        matrix4d xformOp:transform = ( (1, -0, 0, 0), (0, 1, -0, 0), (0, 0, 1, 0), (0, -0, 0, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def Xform "PostProcessVolume"
+    {
+        token visibility = "inherited"
+        matrix4d xformOp:transform = ( (24.25, -0, 0, 0), (0, 24, -0, 0), (0, 0, 6.75, 0), (-13436.1689453125, -87.00479888916016, 660, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def Mesh "SM_SD_02" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+        prepend references = @Assets/Game/PhysicsScenario/Meshes/SaiDao/SM_SD_02.usda@
+    )
+    {
+        rel material:binding = </Root/SM_SD_02/UnrealMaterial>
+        token visibility = "inherited"
+        matrix4d xformOp:transform = ( (1, -0, 0, 0), (0, 1, -0, 0), (0, 0, 1, 0), (46840, -5890, 100, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+
+        def Material "UnrealMaterial"
+        {
+            token outputs:unreal:surface.connect = </Root/SM_SD_02/UnrealMaterial/UnrealShader.outputs:out>
+
+            def Shader "UnrealShader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:unreal:sourceAsset = @/Game/PhysicsScenario/Materials/M_Aluminum_1.M_Aluminum_1@
+                token outputs:out
+            }
+        }
+    }
+
+    def Mesh "kartModel" (
+        prepend references = @Assets/Game/PhysicsScenario/Meshes/kartModel.usda@
+    )
+    {
+        token visibility = "inherited"
+        matrix4d xformOp:transform = ( (17.519143713371154, -24.35322573192816, 1.2839729279789935e-12, 0), (1.4821476144816551e-13, 1.6919797486666984e-12, 29.999997502416406, 0), (-24.353223704454262, -17.51914225485362, 1.1124433780603883e-12, 0), (53715.60016436468, -2219.421614602796, 107.99999999995272, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def Xform "LightmassImportanceVolume"
+    {
+        token visibility = "inherited"
+        matrix4d xformOp:transform = ( (1.179962038751589, 0, 0.000023909892323624524, 0), (0, 1, 0, 0), (-0.00002136105499173964, 0, 1.0541759727221152, 0), (-12510.021484375, -80.83097839355469, 1625.21435546875, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def DistantLight "Light_Source"
+    {
+        float inputs:angle = 0.5357
+        color3f inputs:color = (1, 1, 1)
+        float inputs:colorTemperature = 3949.5242
+        bool inputs:enableColorTemperature = 1
+        float inputs:exposure = 0
+        float inputs:intensity = 20.616808
+        token visibility = "inherited"
+        matrix4d xformOp:transform = ( (1.5667595934678233, -1.6954626495635101, -0.9595159093061576, 0), (1.1578588272086696, 1.8006544666905016, -1.29112603096774, 0), (1.5667250277350855, 0.36476005198298084, 1.913719622083096, 0), (100, 119.15486145019531, 570, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def DomeLight "SkyLight"
+    {
+        color3f inputs:color = (1, 1, 1)
+        float inputs:exposure = 0
+        float inputs:intensity = 4
+        asset inputs:texture:file
+        token visibility = "inherited"
+        matrix4d xformOp:transform = ( (-4.440892098500626e-16, -1.0000000000000004, 1.1102230246251565e-16, 0), (1.1102230246251565e-16, -4.440892098500626e-16, 1.0000000000000004, 0), (-1.0000000000000004, -1.1102230246251565e-16, -4.440892098500626e-16, 0), (30.1624755859375, -88.558837890625, 20.00006103515625, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def Xform "ExponentialHeightFog"
+    {
+        token visibility = "inherited"
+        matrix4d xformOp:transform = ( (1, -0, 0, 0), (0, 1, -0, 0), (0, 0, 1, 0), (1685, -715, 100, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def Xform "Brush"
+    {
+        token visibility = "inherited"
+        matrix4d xformOp:transform = ( (1, -0, 0, 0), (0, 1, -0, 0), (0, 0, 1, 0), (0, -0, 0, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+}
+

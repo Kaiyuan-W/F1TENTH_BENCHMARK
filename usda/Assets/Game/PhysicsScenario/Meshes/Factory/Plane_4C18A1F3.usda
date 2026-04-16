@@ -1,0 +1,54 @@
+#usda 1.0
+(
+    defaultPrim = "Plane_4C18A1F3"
+    metersPerUnit = 0.009999999776482582
+    upAxis = "Z"
+)
+
+def Mesh "Plane_4C18A1F3" (
+    prepend apiSchemas = ["MaterialBindingAPI"]
+    assetInfo = {
+        asset identifier = @E:/F1/PhysicBenchmark/usda/Assets/Game/PhysicsScenario/Meshes/Factory/Plane_4C18A1F3.usda@
+        string name = "Plane_4C18A1F3"
+        dictionary unreal = {
+            string assetType = "StaticMesh"
+            string contentPath = "/Game/PhysicsScenario/Meshes/Factory/Plane_4C18A1F3.Plane_4C18A1F3"
+            string engineVersion = "5.5.4-40574608+++UE5+Release-5.5"
+            string exportTime = "2026.04.01-18.08.22"
+        }
+        string version = "1B59B5E2BD61683FFEC7CA6BCAA3158715BA7330"
+    }
+)
+{
+    float3[] extent = [(-39846.46, -32878.895, -0.0028381348), (45566.08, 19035.473, 0.0009460449)]
+    int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3]
+    int[] faceVertexIndices = [0, 1, 2, 2, 1, 3, 4, 5, 6, 6, 5, 7, 8, 9, 10, 10, 9, 11, 12, 13, 14, 14, 13, 15]
+    rel material:binding = </Plane_4C18A1F3/UnrealMaterial>
+    normal3f[] normals = [(0, -4.040509e-19, 1), (0, -4.040509e-19, 1), (0, -4.040509e-19, 1), (0, -4.040509e-19, 1), (0, -4.040509e-19, 1), (0, -4.040509e-19, 1), (-4.040509e-19, 2.1521052e-25, 1), (-4.040509e-19, 2.1521052e-25, 1), (-4.040509e-19, 2.1521052e-25, 1), (-4.040509e-19, 2.1521052e-25, 1), (-4.040509e-19, 2.1521052e-25, 1), (-4.040509e-19, 2.1521052e-25, 1), (-4.040509e-19, 2.1521052e-25, 1), (-4.040509e-19, 2.1521052e-25, 1), (-4.040509e-19, 2.1521052e-25, 1), (-4.040509e-19, 2.1521052e-25, 1), (-4.040509e-19, 2.1521052e-25, 1), (-4.040509e-19, 2.1521052e-25, 1), (6.456316e-25, 4.040509e-19, 1), (6.456316e-25, 4.040509e-19, 1), (6.456316e-25, 4.040509e-19, 1), (6.456316e-25, 4.040509e-19, 1), (6.456316e-25, 4.040509e-19, 1), (6.456316e-25, 4.040509e-19, 1)] (
+        interpolation = "faceVarying"
+    )
+    point3f[] points = [(-27718.133, -32878.895, -0.0028381348), (-27718.133, 6921.105, -0.0028381348), (-39843.133, -32878.895, -0.0028381348), (-39843.133, 6921.105, -0.0028381348), (-39846.46, 6910.4756, 0.0009460449), (-46.46026, 6910.4546, 0.0009460449), (-39846.453, 19035.475, 0.0009460449), (-46.453804, 19035.455, 0.0009460449), (-226.45831, 6910.4756, 0.0009460449), (39573.543, 6910.4546, 0.0009460449), (-226.45184, 19035.475, 0.0009460449), (39573.547, 19035.455, 0.0009460449), (22541.076, 6932.9834, 0.0009460449), (22541.014, -32867.016, 0.0009460449), (45566.08, 6932.947, 0.0009460449), (45566.01, -32867.055, 0.0009460449)]
+    color3f[] primvars:displayColor = [(1, 1, 1)] (
+        interpolation = "constant"
+    )
+    float[] primvars:displayOpacity = [1] (
+        interpolation = "constant"
+    )
+    texCoord2f[] primvars:st = [(1, 0), (1, 1), (0, 0), (0, 0), (1, 1), (0, 1), (1, 0), (1, 1), (0, 0), (0, 0), (1, 1), (0, 1), (1, 0), (1, 1), (0, 0), (0, 0), (1, 1), (0, 1), (1, 0), (1, 1), (0, 0), (0, 0), (1, 1), (0, 1)] (
+        interpolation = "faceVarying"
+    )
+    uniform token subdivisionScheme = "none"
+
+    def Material "UnrealMaterial"
+    {
+        token outputs:unreal:surface.connect = </Plane_4C18A1F3/UnrealMaterial/UnrealShader.outputs:out>
+
+        def Shader "UnrealShader"
+        {
+            uniform token info:implementationSource = "sourceAsset"
+            uniform asset info:unreal:sourceAsset = @/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial@
+            token outputs:out
+        }
+    }
+}
+
